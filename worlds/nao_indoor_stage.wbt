@@ -1,0 +1,113 @@
+#VRML_SIM R2025a utf8
+
+# nao_indoor_stage.wbt
+# Author: Ali Ahmed Khan
+# Date: April 2026
+#
+# Webots world file for the NAO dance routine project.
+# Uses an indoor environment with a flat floor as the performance stage.
+# The NAO robot performs a 5-movement dance routine at the centre.
+# The indoor setting gives a different aesthetic from a stadium,
+# resembling a theatre or dance studio performance space.
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Parquetry.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/softbank/nao/protos/Nao.proto"
+
+WorldInfo {
+  info [
+    "NAO Humanoid Robot Dance Routine — Indoor Stage"
+    "Author: Ali Ahmed Khan — University of Hertfordshire"
+    "5-movement choreographed routine on an indoor parquet stage."
+    "Movements: March, Tai Chi, Grand Spin, Step-Kick, Wave Finale."
+  ]
+  title "NAO Dance Routine — Indoor Stage"
+  basicTimeStep 40
+  contactProperties [
+    ContactProperties {
+      material1 "NAO foot material"
+      coulombFriction [ 7 ]
+      bounce 0.3
+      bounceVelocity 0.003
+    }
+  ]
+}
+
+Viewpoint {
+  orientation -0.3 0.2 0.93 1.8
+  position 0 -4 3
+  follow "NAO"
+}
+
+# Indoor theatre background
+TexturedBackground {
+  texture "empty_office"
+  skybox FALSE
+}
+
+TexturedBackgroundLight {
+  texture "empty_office"
+}
+
+# ---- Parquet wood floor — gives a dance studio aesthetic ----
+Floor {
+  translation 0 0 0
+  size 8 8
+  tileSize 0.5 0.5
+  appearance Parquetry {
+  }
+}
+
+# ---- Stage boundary walls ----
+# Back wall
+DEF WALL_BACK Solid {
+  translation 0 1.2 -4
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.95 0.95 0.95 roughness 0.8 }
+      geometry Box { size 8 2.4 0.1 }
+    }
+  ]
+  name "wall_back"
+  boundingObject Box { size 8 2.4 0.1 }
+}
+
+# Left wall
+DEF WALL_LEFT Solid {
+  translation -4 1.2 0
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.95 0.95 0.95 roughness 0.8 }
+      geometry Box { size 0.1 2.4 8 }
+    }
+  ]
+  name "wall_left"
+  boundingObject Box { size 0.1 2.4 8 }
+}
+
+# Right wall
+DEF WALL_RIGHT Solid {
+  translation 4 1.2 0
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.95 0.95 0.95 roughness 0.8 }
+      geometry Box { size 0.1 2.4 8 }
+    }
+  ]
+  name "wall_right"
+  boundingObject Box { size 0.1 2.4 8 }
+}
+
+# ---- NAO Robot — centre stage ----
+# Positioned at the centre of the indoor stage.
+# The robot faces toward the audience (camera viewpoint).
+DEF NAO Nao {
+  translation 0 0.334 0
+  rotation 0 1 0 0
+  name "NAO"
+  controller "nao_dance2"
+  selfCollision FALSE
+  version "V5 (red)"
+}
